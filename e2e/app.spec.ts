@@ -1,6 +1,10 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from "@playwright/test";
 
-test('visits the app root url', async ({ page }) => {
-  await page.goto('/');
-  await expect(page.locator('#container')).toContainText('Ready to create an app?');
+test("affiche les films à l’affiche", async ({ page }) => {
+  await page.goto("/");
+  await expect(page).toHaveURL(/\/tabs\/films$/);
+  await expect(
+    page.getByRole("heading", { name: "À l’affiche" }),
+  ).toBeVisible();
+  await expect(page.locator(".poster-card").first()).toBeVisible();
 });

@@ -1,49 +1,66 @@
-import { IonApp, IonRouterOutlet, setupIonicReact } from '@ionic/react';
-import { IonReactRouter } from '@ionic/react-router';
-import { Navigate, Route } from 'react-router-dom';
+import {
+  IonApp,
+  IonIcon,
+  IonLabel,
+  IonRouterOutlet,
+  IonTabBar,
+  IonTabButton,
+  IonTabs,
+  setupIonicReact,
+} from "@ionic/react";
+import { IonReactRouter } from "@ionic/react-router";
+import { filmSharp } from "ionicons/icons";
+import { Navigate, Route } from "react-router-dom";
 
-import Home from './pages/Home';
+import Home from "./pages/Home";
+import { CityProvider } from "./state/CityContext";
 
 /* Core CSS required for Ionic components to work properly */
-import '@ionic/react/css/core.css';
+import "@ionic/react/css/core.css";
 
 /* Basic CSS for apps built with Ionic */
-import '@ionic/react/css/normalize.css';
-import '@ionic/react/css/structure.css';
-import '@ionic/react/css/typography.css';
+import "@ionic/react/css/normalize.css";
+import "@ionic/react/css/structure.css";
+import "@ionic/react/css/typography.css";
 
-/* Optional CSS utils that can be commented out */
-import '@ionic/react/css/padding.css';
-import '@ionic/react/css/float-elements.css';
-import '@ionic/react/css/text-alignment.css';
-import '@ionic/react/css/text-transformation.css';
-import '@ionic/react/css/flex-utils.css';
-import '@ionic/react/css/display.css';
+/* Optional CSS utils */
+import "@ionic/react/css/padding.css";
+import "@ionic/react/css/flex-utils.css";
+import "@ionic/react/css/display.css";
 
-/**
- * Ionic Dark Mode
- * -----------------------------------------------------
- * For more info, please see:
- * https://ionicframework.com/docs/theming/dark-mode
- */
+import "@fontsource-variable/inter";
 
-/* import '@ionic/react/css/palettes/dark.always.css'; */
-/* import '@ionic/react/css/palettes/dark.class.css'; */
-import '@ionic/react/css/palettes/dark.system.css';
+/* Thème Thépa (thème clair fixe : la DA est jaune / noir) */
+import "./theme/variables.css";
+import "./theme/thepa.css";
 
-/* Theme variables */
-import './theme/variables.css';
+setupIonicReact({ mode: "ios" });
 
-setupIonicReact();
+const Tabs: React.FC = () => (
+  <IonTabs>
+    <IonRouterOutlet>
+      <Route path="films" element={<Home />} />
+      <Route index element={<Navigate to="/tabs/films" replace />} />
+    </IonRouterOutlet>
+    <IonTabBar slot="bottom">
+      <IonTabButton tab="films" href="/tabs/films">
+        <IonIcon icon={filmSharp} aria-hidden />
+        <IonLabel>Films</IonLabel>
+      </IonTabButton>
+    </IonTabBar>
+  </IonTabs>
+);
 
 const App: React.FC = () => (
   <IonApp>
-    <IonReactRouter>
-      <IonRouterOutlet>
-        <Route path="/home" element={<Home />} />
-        <Route path="/" element={<Navigate to="/home" replace />} />
-      </IonRouterOutlet>
-    </IonReactRouter>
+    <CityProvider>
+      <IonReactRouter>
+        <IonRouterOutlet>
+          <Route path="/tabs/*" element={<Tabs />} />
+          <Route path="/" element={<Navigate to="/tabs/films" replace />} />
+        </IonRouterOutlet>
+      </IonReactRouter>
+    </CityProvider>
   </IonApp>
 );
 
