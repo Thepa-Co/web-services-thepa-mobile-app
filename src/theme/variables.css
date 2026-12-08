@@ -1,2 +1,84 @@
-/* For information on how to create your own theme, please refer to:
-http://ionicframework.com/docs/theming/ */
+/*
+ * Thépa — direction artistique
+ * Reprise de la grammaire visuelle Pathé (typo grasse en capitales, affiches pleine largeur,
+ * pastilles d'horaires, barre d'onglets basse) avec les couleurs principale et secondaire inversées :
+ * le jaune devient la couleur de fond, le noir devient la couleur d'action.
+ */
+
+:root {
+  /* Marque */
+  --thepa-yellow: #ffc72c;
+  --thepa-yellow-light: #ffd966;
+  --thepa-yellow-deep: #f2b100;
+  --thepa-ink: #111111;
+  --thepa-ink-soft: #2b2b2b;
+  --thepa-ink-muted: rgba(17, 17, 17, 0.62);
+  --thepa-line: rgba(17, 17, 17, 0.14);
+  --thepa-surface: #ffd34d;
+  --thepa-surface-strong: #f5bb12;
+  --thepa-danger: #b3261e;
+  --thepa-success: #136f3a;
+
+  --thepa-radius-sm: 8px;
+  --thepa-radius: 14px;
+  --thepa-radius-lg: 22px;
+
+  --thepa-font: 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  /* Ionic */
+  --ion-font-family: var(--thepa-font);
+  --ion-background-color: var(--thepa-yellow);
+  --ion-background-color-rgb: 255, 199, 44;
+  --ion-text-color: var(--thepa-ink);
+  --ion-text-color-rgb: 17, 17, 17;
+
+  --ion-toolbar-background: var(--thepa-yellow);
+  --ion-toolbar-color: var(--thepa-ink);
+  --ion-toolbar-border-color: transparent;
+
+  --ion-tab-bar-background: var(--thepa-ink);
+  --ion-tab-bar-color: rgba(255, 199, 44, 0.55);
+  --ion-tab-bar-color-selected: var(--thepa-yellow);
+  --ion-tab-bar-border-color: transparent;
+
+  --ion-item-background: transparent;
+  --ion-item-border-color: var(--thepa-line);
+  --ion-border-color: var(--thepa-line);
+  --ion-placeholder-color: rgba(17, 17, 17, 0.45);
+
+  --ion-color-step-50: #f2bd2a;
+  --ion-color-step-100: #e6b328;
+  --ion-color-step-150: #d9a926;
+
+  /* Principale : noir (jaune chez Pathé) */
+  --ion-color-primary: #111111;
+  --ion-color-primary-rgb: 17, 17, 17;
+  --ion-color-primary-contrast: #ffc72c;
+  --ion-color-primary-contrast-rgb: 255, 199, 44;
+  --ion-color-primary-shade: #000000;
+  --ion-color-primary-tint: #2b2b2b;
+
+  /* Secondaire : jaune (noir chez Pathé) */
+  --ion-color-secondary: #ffc72c;
+  --ion-color-secondary-rgb: 255, 199, 44;
+  --ion-color-secondary-contrast: #111111;
+  --ion-color-secondary-contrast-rgb: 17, 17, 17;
+  --ion-color-secondary-shade: #e0af27;
+  --ion-color-secondary-tint: #ffcd41;
+
+  --ion-color-danger: #b3261e;
+  --ion-color-danger-rgb: 179, 38, 30;
+  --ion-color-danger-contrast: #ffffff;
+  --ion-color-danger-contrast-rgb: 255, 255, 255;
+  --ion-color-danger-shade: #9e211a;
+  --ion-color-danger-tint: #bb3c35;
+
+  --ion-color-success: #136f3a;
+  --ion-color-success-rgb: 19, 111, 58;
+  --ion-color-success-contrast: #ffffff;
+  --ion-color-success-contrast-rgb: 255, 255, 255;
+  --ion-color-success-shade: #116233;
+  --ion-color-success-tint: #2b7d4e;
+
+  color-scheme: light;
+}
